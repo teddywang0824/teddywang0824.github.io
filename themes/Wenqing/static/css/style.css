@@ -1254,3 +1254,76 @@ pre code {
 .highlight .vi { color: #e06c75 } /* Name.Variable.Instance */
 .highlight .vm { color: #e06c75 } /* Name.Variable.Magic */
 .highlight .il { color: #d19a66 } /* Literal.Number.Integer.Long */
+
+/* Markdown tables in article prose */
+.post-body > table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5em 0;
+    line-height: 1.55;
+}
+
+.post-body > table :is(th, td) {
+    padding: .45em .55em;
+    border-bottom: 1px solid #dad5cc;
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+}
+
+.post-body > table th {
+    background: #f4f1eb;
+}
+
+.post-body > table :is(th, td):first-child {
+    white-space: nowrap;
+}
+
+.admissions {
+    margin-block: 1.5rem 2rem;
+    scroll-margin-top: 6rem;
+}
+.admission-school {
+    margin-block: 1.25rem;
+    border: 1px solid var(--border-color);
+    border-radius: .65rem;
+    background: #fffdf8;
+    overflow: hidden;
+}
+.post-body .admission-school h3 {
+    margin: 0;
+    padding: .65rem 1.1rem;
+    background: #ebe5d9;
+    color: #584735;
+    font-size: 1.15rem;
+    letter-spacing: .12em;
+}
+.admission-school dl { margin: 0; }
+.admission-school dl > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(5em, 32%);
+    align-items: baseline;
+    gap: .75rem;
+    margin-inline: 1.1rem;
+    padding-block: .6rem;
+    font: 1rem/1.55 var(--font-sans);
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+.admission-school dl > div + div { border-top: 1px solid #eae5db; }
+.admission-school .decision {
+    justify-self: end;
+    margin: 0;
+    padding: .15em .65em;
+    border-radius: .4em;
+    background: #eeeae2;
+    color: #574e42;
+    font-size: .9em;
+    text-align: center;
+}
+.admission-school .admitted { background: #dcebdc; color: #31573c; }
+.admission-school .declined { background: #f4e4de; color: #754b40; }
+@media (max-width: 480px) {
+    .admission-school dl > div { margin-inline: .75rem; gap: .5rem; }
+    .post-body .admission-school h3 { padding-inline: .75rem; }
+}
